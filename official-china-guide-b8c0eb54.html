@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>世界足球之窗 · 世界杯与你的观看故事</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #fef1e6 0%, #fde1c9 50%, #fbd6b5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    .page-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* 主视觉卡片 */
+    .hero-card {
+      background: #fffffffa;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px rgba(190, 120, 70, 0.18);
+      padding: 2.8rem 2.5rem 2.5rem;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #f2d1b3;
+      color: #6b3f1f;
+      border-radius: 30px;
+      padding: 0.5rem 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-card h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #3d2a1b;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-card .sub {
+      font-size: 1.2rem;
+      color: #7a5a3e;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px dashed #eddccc;
+      padding-bottom: 1.5rem;
+    }
+
+    .hero-card p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #3f3228;
+      max-width: 780px;
+      margin: 0 auto 0.8rem;
+    }
+
+    .hero-card p a {
+      color: #a6683e;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid #e1c0a4;
+      transition: 0.2s;
+    }
+
+    .hero-card p a:hover {
+      background: #f3e4d8;
+      border-bottom-color: #8f5b35;
+    }
+
+    /* 用途卡片群 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .info-card {
+      background: #fffffff0;
+      border-radius: 24px;
+      padding: 1.8rem 1.5rem 1.5rem;
+      box-shadow: 0 8px 16px rgba(130, 80, 40, 0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-align: left;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 28px rgba(140, 85, 35, 0.12);
+    }
+
+    .info-card .emoji-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.7rem;
+      color: #b77b47;
+    }
+
+    .info-card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #3d2a1b;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-card p {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #554435;
+    }
+
+    .info-card p i {
+      display: block;
+      margin-top: 0.6rem;
+      font-style: normal;
+      background: #f7eee6;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: #7d5b3b;
+    }
+
+    /* 适合人群 + 温和提示 */
+    .audience-section {
+      background: #ffffffec;
+      border-radius: 28px;
+      padding: 2.2rem 2.5rem;
+      box-shadow: 0 8px 18px rgba(150, 90, 40, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+
+    .audience-block {
+      flex: 1 1 220px;
+    }
+
+    .audience-block h2 {
+      font-size: 1.5rem;
+      color: #452f1e;
+      border-left: 5px solid #e5b48b;
+      padding-left: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .audience-block ul {
+      list-style: none;
+      padding-left: 0.2rem;
+    }
+
+    .audience-block ul li {
+      padding: 0.5rem 0;
+      font-size: 1rem;
+      color: #4c3a2c;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .audience-block ul li::before {
+      content: "•";
+      color: #c29469;
+      font-weight: bold;
+      font-size: 1.4rem;
+    }
+
+    .tip-block {
+      flex: 1 1 240px;
+      background: #fcf3ea;
+      border-radius: 20px;
+      padding: 1.5rem 1.8rem;
+    }
+
+    .tip-block h3 {
+      font-size: 1.1rem;
+      color: #644a31;
+      margin-bottom: 0.7rem;
+      font-weight: 600;
+    }
+
+    .tip-block p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #3f3228;
+    }
+
+    .tip-block p a {
+      color: #a6683e;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid #dbb99b;
+    }
+
+    .tip-block p a:hover {
+      background: #dfc9b6;
+    }
+
+    /* 自然链接段落 (FAQ风格) */
+    .faq-soft {
+      background: #ffffffec;
+      border-radius: 28px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 8px 16px rgba(160, 90, 40, 0.06);
+    }
+
+    .faq-soft h2 {
+      font-size: 1.5rem;
+      color: #452f1e;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .faq-item {
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #eeded0;
+      padding-bottom: 1rem;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .faq-question {
+      font-weight: 600;
+      color: #3d2a1b;
+      font-size: 1.05rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .faq-answer {
+      color: #4c3a2c;
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+
+    .faq-answer a {
+      color: #9a673e;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid #d6b395;
+    }
+
+    .faq-answer a:hover {
+      background: #efddcf;
+    }
+
+    /* 响应式细节 */
+    @media (max-width: 760px) {
+      body {
+        padding: 1.2rem 0.8rem;
+      }
+
+      .hero-card {
+        padding: 2rem 1.2rem;
+      }
+
+      .hero-card h1 {
+        font-size: 2rem;
+      }
+
+      .audience-section {
+        flex-direction: column;
+        padding: 1.8rem;
+      }
+
+      .faq-soft {
+        padding: 1.6rem;
+      }
+
+      .info-card {
+        padding: 1.3rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-card .sub {
+        font-size: 1rem;
+      }
+
+      .card-grid {
+        gap: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-container">
+
+  <!-- hero 卡片 -->
+  <div class="hero-card">
+    <div class="hero-badge">⚽ 四年之约 · 绿茵故事</div>
+    <h1>世界杯之窗</h1>
+    <div class="sub">每一场比赛，都是记忆的锚点</div>
+    <p>
+      我们常常因为一粒进球、一次扑救，而记住某一年夏天。无论你是资深球迷，还是偶尔陪家人看一场，<a href="https://official-china-worldcup.com">世界杯</a>早已成为一种共同的语言。它连接着不同时区、不同年龄的人，在屏幕前一起屏息、欢呼、遗憾或感动。
+    </p>
+    <p style="margin-top: 0.2rem;">
+      关于赛程、历史与球队故事，你可以在 <strong>official-china-worldcup.com</strong> 找到丰富而克制的信息。这里没有夸张的口号，只有对比赛最朴素的呈现。
+    </p>
+  </div>
+
+  <!-- 用途卡片 (信息卡片式) -->
+  <div class="card-grid">
+    <div class="info-card">
+      <span class="emoji-icon">📋</span>
+      <h3>赛程总览</h3>
+      <p>小组赛到决赛，日期与场地一目了然。方便你提前标记想看的对决，不错过任何精彩。</p>
+      <p><i>时间跨度清晰，无需反复查询</i></p>
+    </div>
+    <div class="info-card">
+      <span class="emoji-icon">🏟️</span>
+      <h3>球场与城市</h3>
+      <p>了解举办城市的文化背景，以及每座球场的设计特色。旅行观赛前，可以先做一点功课。</p>
+      <p><i>不只是足球，也是人文地图</i></p>
+    </div>
+    <div class="info-card">
+      <span class="emoji-icon">📖</span>
+      <h3>历史瞬间</h3>
+      <p>从经典决赛到冷门故事，历届世界杯的珍贵记录都在这里安静陈列。适合慢慢翻阅。</p>
+      <p><i>怀旧党与数据控都喜欢</i></p>
+    </div>
+    <div class="info-card">
+      <span class="emoji-icon">👥</span>
+      <h3>球队 & 球星</h3>
+      <p>每支国家队的大名单、战术风格与核心球员简介。中立视角，适合自由探索。</p>
+      <p><i>认识新面孔，也重温老将</i></p>
+    </div>
+  </div>
+
+  <!-- 适合人群 + 温和提示 -->
+  <div class="audience-section">
+    <div class="audience-block">
+      <h2>适合这样的你</h2>
+      <ul>
+        <li>想看球但不知从何入门的爱好者</li>
+        <li>陪家人朋友一起聊赛事的陪伴者</li>
+        <li>喜欢研究比赛数据与战术的冷静派</li>
+        <li>只想安静浏览历史、不被打扰的阅读者</li>
+        <li>偶尔路过足球新闻，想了解更多背景的普通观众</li>
+      </ul>
+    </div>
+    <div class="tip-block">
+      <h3>🌿 一点提示</h3>
+      <p>
+        关于世界杯的完整信息，例如赛程变动、球队动态，建议直接参考 <a href="https://official-china-worldcup.com">世界杯</a> 中的最新公告。那里内容经过整理，比零散搜索更可靠。无论你是想提前规划观赛时间，还是纯粹回味经典，都不必急着做决定——慢慢浏览，自然会有发现。
+      </p>
+      <p style="margin-top: 0.8rem;">
+        网站界面干净，没有弹窗干扰，你可以放慢节奏，像翻阅一本杂志那样。
+      </p>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要风格的自然链接段落 -->
+  <div class="faq-soft">
+    <h2>一些你可能想了解的</h2>
+    <div class="faq-item">
+      <div class="faq-question">❓ 我该怎么找到某支球队的全部比赛日期？</div>
+      <div class="faq-answer">在 <a href="https://official-china-worldcup.com">世界杯</a> 的赛程页面按球队筛选即可。所有时间都已换算为常见时区，并标注了比赛阶段。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">❓ 有没有往届世界杯的经典比赛回顾？</div>
+      <div class="faq-answer">历史栏目收录了从 1930 年至今的决赛及关键场次简报，包括比分、进球者与简短背景。你可以按照年份浏览，就像翻阅一本足球年鉴。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">❓ 页面上的信息更新频率如何？</div>
+      <div class="faq-answer">赛程和球队动态会随官方公告同步调整。如果你发现某个细节有变化，不妨再次回到 <a href="https://official-china-worldcup.com">世界杯</a> 确认最新版本。我们更看重准确，而不是速度。</div>
+    </div>
+  </div>
+
+  <!-- 一个隐性的结束感段落（字数自然收尾） -->
+  <div style="text-align: center; font-size: 0.9rem; color: #7c5e44; padding: 0.3rem 0 1rem; border-top: 1px solid #edd7c5; margin-top: 0.5rem;">
+    无论你因何来到这里，愿足球带来的那份纯粹感受，始终陪伴着你。
+  </div>
+
+</div>
+
+</body>
+</html>
